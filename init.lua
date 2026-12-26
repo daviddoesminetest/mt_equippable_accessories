@@ -1838,6 +1838,8 @@ if core.get_modpath("sfinv") then
 eqp_accessories.UsedInvMod = "sfinv"
 end
 if core.get_modpath("unified_inventory") then
+	
+
 	local F = core.formspec_escape
 	unified_inventory.register_page("equip_accessories", {
 	get_formspec = function(player, perplayer_formspec)
@@ -1858,8 +1860,10 @@ unified_inventory.register_button("equip_accessories", {
 	tooltip = S(eqp_accessories.pageTitle),
 })
 core.register_on_player_receive_fields(function(player, formname, fields)
-	eqp_accessories.receive_fields(player, fields)
-	unified_inventory.set_inventory_formspec(player, "equip_accessories")
+	if fields["equip_accessories"] or fields["eqpacc_equip"] or fields["eqpacc_vanity"] or fields["eqpacc_dye"] then
+		eqp_accessories.receive_fields(player, fields)
+		unified_inventory.set_inventory_formspec(player, "equip_accessories")
+	end
 end)
 eqp_accessories.UsedInvMod = "unified_inventory"
 end
@@ -2282,7 +2286,7 @@ end
 	core.register_on_dieplayer(function(player)
 		if not core.is_creative_enabled(player:get_player_name()) then
 		if eqp_accessories.settings.deathDrop == 0 and core.get_modpath("bones") then
-			local bonesMode = core.settings:get("bones_mode") or "keep"
+			local bonesMode = core.settings:get("bones_mode") or "bones"
 			if bonesMode=="bones" then
 				eqp_accessories.DropAllAccessoriesToContainer(player,{"bones:bones"})
 			end
